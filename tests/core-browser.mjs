@@ -142,7 +142,7 @@ try {
     return top >= 0 && top < 160;
   });
   await page.waitForFunction(() => document.activeElement?.matches("[data-app-onboarding]"));
-  assert.equal(await page.locator("[data-app-onboarding]").evaluate((el) => el === document.activeElement), true,
+  assert.equal(await page.locator("[data-app-onboarding]").evaluateAll((els) => els.some((el) => el === document.activeElement)), true,
     "homepage Get Started CTA should focus the app onboarding link");
   await page.locator("#download").scrollIntoViewIfNeeded();
   await page.locator('.dlx-card[data-g="windows"] .dlx-head').click();
@@ -164,7 +164,7 @@ try {
 
   // Get Started must open the app's first intro screen, before the signup page.
   const onboardingUrl = "https://faxton-rentals.web.app/app/#/onboarding/1";
-  assert.equal(await page.locator("[data-app-onboarding]").getAttribute("href"), onboardingUrl,
+  assert.equal(await page.locator("[data-app-onboarding]").first().getAttribute("href"), onboardingUrl,
     "homepage Get Started should open onboarding screen 1");
   assert.equal(await page.locator(".roles a[data-app-role]").count(), 4,
     "all four role cards should keep their Get Started links");
@@ -252,7 +252,7 @@ try {
   await mobilePage.locator('#mobile-menu a[data-spa-waitlist]').click();
   await mobilePage.waitForFunction(() => location.hash === "#waitlist");
   await mobilePage.waitForSelector("[data-app-onboarding]");
-  assert.equal(await mobilePage.locator("[data-app-onboarding]").isVisible(), true,
+  assert.equal(await mobilePage.locator("[data-app-onboarding]").first().isVisible(), true,
     "mobile menu Get Started action should reveal the onboarding handoff");
   await mobilePage.goto(base + "/features/", { waitUntil: "networkidle" });
   const featureLayout = await mobilePage.evaluate(() => ({
