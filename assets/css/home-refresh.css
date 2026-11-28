@@ -103,3 +103,13 @@ body[data-page="home"] .dl__art-kicker{color:#b6f24a;font-size:10px;font-weight:
 body[data-page="home"] .dl__art-copy strong{display:block;margin:12px 0;color:#fff;font:700 27px/1.1 var(--font-head)}
 body[data-page="home"] .dl__art-copy p{color:#cfe6da;font-size:13px}
 @media(max-width:600px){body[data-page="home"] .trust-payment-note{align-items:flex-start;flex-direction:column;gap:12px;padding:17px}body[data-page="home"] .dl__art-copy{min-height:160px}}
+
+body[data-page="home"] .site-header{background:rgba(255,255,255,.94);border-bottom-color:#e1eae5;box-shadow:0 8px 24px -20px rgba(7,40,28,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body[data-page="home"] .site-header .logo{color:var(--head)}
+body[data-page="home"] .site-header .logo .lg-a{fill:#16996b}
+body[data-page="home"] .site-header .logo .lg-b{fill:#124a38}
+body[data-page="home"] .site-header .nav-pill{background:#f0faf5;border-color:#e1eae5;box-shadow:none}
+body[data-page="home"] .site-header .nav-pill a{color:var(--head)}
+body[data-page="home"] .site-header .nav-pill a:hover{background:#e3f4ec;color:var(--head)}
+body[data-page="home"] .site-header .menu-btn{border-color:#d8e6dd;background:#f0faf5;color:var(--head)}
+body[data-page="home"] .site-header.is-solid{background:rgba(255,255,255,.98)}
