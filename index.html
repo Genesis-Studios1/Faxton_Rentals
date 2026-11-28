@@ -34,7 +34,6 @@
 <link rel="stylesheet" href="assets/css/site.css?v=2026-10-30.2">
 <link rel="stylesheet" href="assets/css/pages.css?v=2026-11-25.2">
 <link rel="stylesheet" href="assets/css/waitlist-renter.css?v=2026-11-26.1">
-<link rel="stylesheet" href="assets/css/home-refresh.css?v=2026-11-28.1">
 <script defer src="assets/site-config.js?v=2026-10-30.5"></script>
 <script type="module" src="assets/js/main.js?v=2026-11-26.1"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"./#organization","name":"Faxton Solutions","alternateName":"Faxton Rentals","url":"./","logo":"assets/icons/icon-512.png","description":"A rental marketplace for Nigeria: find and rent homes with verified agents, clear costs and safety tools. Launching in Lagos.","areaServed":{"@type":"Country","name":"Nigeria"}},{"@type":"WebSite","@id":"./#website","url":"./","name":"Faxton Rentals","inLanguage":"en-NG","publisher":{"@id":"./#organization"}}]}</script>
@@ -60,43 +59,36 @@
 </div>
 <main id="main">
 
-<section class="hero hero--home" aria-labelledby="home-h1">
+<section class="hero hero--home on-dark" aria-labelledby="home-h1">
+  <picture class="hero__bg">
+    <source media="(max-width: 760px)" srcset="https://images.unsplash.com/photo-1766603636562-531bb3e1dda8?auto=format&fit=crop&w=1000&h=760&q=86">
+    <img src="https://images.unsplash.com/photo-1766603636562-531bb3e1dda8?auto=format&fit=crop&w=2400&h=872&q=88" srcset="https://images.unsplash.com/photo-1766603636562-531bb3e1dda8?auto=format&fit=crop&w=1200&h=436&q=86 1200w, https://images.unsplash.com/photo-1766603636562-531bb3e1dda8?auto=format&fit=crop&w=2400&h=872&q=88 2400w" sizes="100vw" width="2400" height="872" alt="" fetchpriority="high" decoding="async">
+  </picture>
   <div class="wrap hero__inner hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow">Lagos rentals, made clearer</p>
-      <h1 id="home-h1">Know the home. Know the cost. Know who you’re dealing with.</h1>
-      <p class="hero__lead">Compare homes around Lagos, understand the move-in figures and keep your viewing, conversations and payment records together.</p>
-      <div class="hero__cta">
-        <a class="btn btn-lime btn-lg" data-app-onboarding href="https://faxton-rentals.web.app/app/#/onboarding/1">Create your account <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a>
-        <a class="hero-text-link" href="#cost-preview">See an example cost breakdown</a>
-      </div>
-      <p class="hero-note">Lagos is our first launch market. The public launch date has not been announced.</p>
-    </div>
-    <aside class="cost-preview" id="cost-preview" aria-label="Illustrative Lagos rental cost breakdown">
-      <div class="cost-preview__top"><span>MOVE-IN COST EXAMPLE</span><span class="cost-location">Lagos, NG</span></div>
-      <p class="cost-preview__title">A clearer view of the upfront figures.</p>
-      <p class="cost-preview__address">Illustrative 2-bedroom rental · Annual rent</p>
-      <div class="cost-preview__rows">
-        <div><span>Annual rent</span><b>₦1,500,000</b></div>
-        <div><span>Agency fee · 10% example</span><b>₦150,000</b></div>
-        <div><span>Legal fee · 10% example</span><b>₦150,000</b></div>
-        <div><span>Caution deposit · example</span><b>₦100,000</b></div>
-      </div>
-      <div class="cost-preview__total"><span>Illustrative total</span><strong>₦1,900,000</strong></div>
-      <p class="cost-preview__fine">Example only, not a quote. Actual fees and deposits vary by property and agreement. Service charge is set separately and is not included.</p>
-    </aside>
+    <ul class="pills" aria-label="Service area"><li>Lagos, Nigeria</li></ul>
+    <h1 id="home-h1">Find a home in Lagos without the guesswork.</h1>
+    <p class="hero__lead">Compare places, understand the full cost before you commit, and get to know the people showing you around.</p>
+    
   </div>
 </section>
+
 <section class="wl" id="waitlist" data-waitlist aria-labelledby="wl-title">
-  <div class="wrap"><div class="wl__card reveal"><div data-wl-panel>
-    <div class="wl__head">
-      <p class="wl__eyebrow"><span aria-hidden="true"></span> ACCOUNT SETUP</p>
-      <h2 class="wl__title" id="wl-title">Set up your Faxton account.</h2>
-      <p class="wl__sub">Registration opens in the Faxton app. Create your account and choose whether you’re renting, letting a home, or working as an agent or agency.</p>
+  <div class="wrap">
+    <div class="wl__card reveal">
+      <div data-wl-panel>
+        <div class="wl__head">
+          <p class="wl__eyebrow"><span aria-hidden="true"></span> GET STARTED · LAGOS</p>
+          <h2 class="wl__title" id="wl-title">Create your Faxton Rentals account.</h2>
+          <p class="wl__sub">Choose how you’ll use Faxton Rentals, then complete your registration securely in the web app.</p>
+        </div>
+        <div class="wl__form wl__signup-form">
+          <a class="btn btn-dark" data-app-onboarding href="https://faxton-rentals.web.app/app/#/onboarding/1">Get Started <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a>
+        </div>
+        <p class="fine wl__fine">You’ll see three short introduction screens before choosing your account type and creating your account. See our <a href="privacy/">Privacy Policy</a>.</p>
+      </div>
+      <div class="wl__done" data-wl-done aria-live="polite" hidden></div>
     </div>
-    <div class="wl__form wl__signup-form"><a class="btn btn-dark" data-app-onboarding href="https://faxton-rentals.web.app/app/#/onboarding/1">Open account setup <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div>
-    <p class="fine wl__fine">The Lagos public launch date has not been announced. Creating an account does not guarantee early access or a priority place in a launch queue. See our <a href="privacy/">Privacy Policy</a>.</p>
-  </div><div class="wl__done" data-wl-done aria-live="polite" hidden></div></div></div>
+  </div>
 </section>
 
 <section class="section" id="in-the-app" aria-labelledby="apps-h">
@@ -112,24 +104,21 @@
       </div>
     </div>
     <ul class="cards3">
-<li class="reveal"><article class="pcard"><div class="product-preview match-preview" aria-label="Illustrative Smart Home Match preference preview">
-<div class="preview-topline"><span>YOUR HOME PREFERENCES</span><span class="preview-dot">●</span></div><div class="match-preview__heading">What matters on your shortlist?</div>
-<div class="match-row"><span class="match-glyph">₦</span><span><b>Monthly budget</b><small>Set your comfortable range</small></span><span class="match-state">Set</span></div>
-<div class="match-row"><span class="match-glyph">ϟ</span><span><b>Power supply</b><small>Choose the hours you need</small></span><span class="match-state">Set</span></div>
-<div class="match-row"><span class="match-glyph">↗</span><span><b>Commute and area</b><small>Prioritise your daily route</small></span><span class="match-state">Set</span></div><p class="preview-disclaimer">Illustrative preference screen</p></div>
-<div class="pcard__body"><h3>Match homes to your priorities</h3><p>Set your budget, preferred areas, power needs and commute. See why a home may fit your shortlist.</p><a class="link-arrow" href="https://faxton-rentals.web.app/#/search" target="_blank" rel="noopener noreferrer">Explore Smart Home Match <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div></article></li>
-<li class="reveal d1"><article class="pcard"><div class="product-preview fee-preview" aria-label="Illustrative rental fee breakdown preview">
-<div class="preview-topline"><span>RENTAL COSTS</span><span class="preview-tag">₦ NGN</span></div><div class="fee-preview__rent"><span>Annual rent</span><b>₦1,500,000</b></div>
-<div class="fee-line"><span>Agency · example 10%</span><b>₦150,000</b></div><div class="fee-line"><span>Legal · example 10%</span><b>₦150,000</b></div><div class="fee-line"><span>Caution · example</span><b>₦100,000</b></div><div class="fee-preview__sum"><span>Example total</span><b>₦1,900,000</b></div><p class="preview-disclaimer">Service charge excluded · figures are illustrative</p></div>
-<div class="pcard__body"><h3>See the fees before you commit</h3><p>Compare rent, agency and legal fees, caution deposits and service charges before agreeing to a property.</p><a class="link-arrow" href="billing/">How payments and fees work <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div></article></li>
-<li class="reveal d2"><article class="pcard"><div class="product-preview area-preview" aria-label="Lagos neighbourhood questions to check before a viewing">
-<div class="preview-topline"><span>BEFORE YOU VIEW</span><span class="preview-tag">LAGOS</span></div><div class="area-preview__title">Check the everyday details.</div>
-<div class="area-check"><span>01</span><div><b>Power</b><small>Grid hours, generator and backup costs</small></div></div>
-<div class="area-check"><span>02</span><div><b>Water and drainage</b><small>Supply, storage and rainy-season access</small></div></div>
-<div class="area-check"><span>03</span><div><b>Security and commute</b><small>Estate access and your usual route</small></div></div><p class="preview-disclaimer">Questions to ask and verify during a viewing</p></div>
-<div class="pcard__body"><h3>Ask better questions about the area</h3><p>Look beyond the photos. Check power, water, security, access and the journey you’ll make every day.</p><a class="link-arrow" href="features/">See the viewing and area tools <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div></article></li>
-</ul>
-</div></section>
+      <li class="reveal"><article class="pcard">
+        <div class="pcard__img"><img src="https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1200&h=760&q=86" alt="Bright modern living room with stylish furniture and large windows" width="1200" height="760" loading="lazy" decoding="async"><span class="chip">Smart Home Match</span></div>
+        <div class="pcard__body"><h3>Homes matched to your life</h3><p>Answer a few questions about budget, commute, power and security. Faxton ranks homes by how well each one fits, and tells you why.</p><a class="link-arrow" href="https://faxton-rentals.web.app/#/search" target="_blank" rel="noopener noreferrer">Explore Smart Home Match <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div>
+      </article></li>
+      <li class="reveal d1"><article class="pcard">
+        <div class="pcard__img"><img src="https://images.unsplash.com/photo-1770756051811-1612ac8bedfa?auto=format&fit=crop&w=1200&h=760&q=86" alt="Modern white residential home with a clean facade and driveway" width="1200" height="760" loading="lazy" decoding="async"><span class="chip">True cost of renting</span></div>
+        <div class="pcard__body"><h3>See the real cost of moving in</h3><p>Understand the costs involved in renting, including rent, agency and legal fees, caution deposits and service charges before you commit.</p><a class="link-arrow" href="billing/">Explore billing details <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div>
+      </article></li>
+      <li class="reveal d2"><article class="pcard">
+        <div class="pcard__img"><img src="https://images.unsplash.com/photo-1775733924026-93a6e1959aaf?auto=format&fit=crop&w=1200&h=760&q=86" alt="Contemporary apartment building with balconies and greenery" width="1200" height="760" loading="lazy" decoding="async"><span class="chip">Neighbourhood info</span></div>
+        <div class="pcard__body"><h3>Know the area before you visit</h3><p>Explore nearby homes and compare the area, commute and everyday details that matter to your next move.</p><a class="link-arrow" href="https://faxton-rentals.web.app/#/search" target="_blank" rel="noopener noreferrer">Explore nearby homes <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a></div>
+      </article></li>
+    </ul>
+  </div>
+</section>
 
 <section class="section section--tint" id="how" aria-labelledby="how-h">
   <div class="wrap">
@@ -140,10 +129,10 @@
       </div>
     </div>
     <ol class="steps">
-      <li class="step reveal"><span class="step__n" aria-hidden="true">01</span><h3>Search</h3><p>Filter by area, budget, bedrooms and type, or try Smart Home Match. Check the true move-in cost and neighbourhood info for every home.</p></li>
-      <li class="step reveal d1"><span class="step__n" aria-hidden="true">02</span><h3>View</h3><p>Book an in-person or virtual viewing. See whether the agent is Faxton-verified, and use the safety tools when you visit.</p></li>
-      <li class="step reveal d2"><span class="step__n" aria-hidden="true">03</span><h3>Offer</h3><p>Apply, or make an offer and negotiate with the owner or agent in the app. Every step stays on record.</p></li>
-      <li class="step reveal d3"><span class="step__n" aria-hidden="true">04</span><h3>Move in</h3><p>Pay by bank transfer, upload your proof of payment and get a receipt. After approval, My Home keeps your lease, reminders and repairs in one place.</p></li>
+      <li class="step reveal"><span class="step__n" aria-hidden="true">01</span><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#search"/></svg></span><h3>Search</h3><p>Filter by area, budget, bedrooms and type, or try Smart Home Match. Check the true move-in cost and neighbourhood info for every home.</p></li>
+      <li class="step reveal d1"><span class="step__n" aria-hidden="true">02</span><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#cal"/></svg></span><h3>View</h3><p>Book an in-person or virtual viewing. See whether the agent is Faxton-verified, and use the safety tools when you visit.</p></li>
+      <li class="step reveal d2"><span class="step__n" aria-hidden="true">03</span><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#tag"/></svg></span><h3>Offer</h3><p>Apply, or make an offer and negotiate with the owner or agent in the app. Every step stays on record.</p></li>
+      <li class="step reveal d3"><span class="step__n" aria-hidden="true">04</span><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#key"/></svg></span><h3>Move in</h3><p>Pay by bank transfer, upload your proof of payment and get a receipt. After approval, My Home keeps your lease, reminders and repairs in one place.</p></li>
     </ol>
   </div>
 </section>
@@ -154,21 +143,17 @@
       <div class="trust__lead reveal">
         <p class="eyebrow eyebrow--light">Trust &amp; safety</p>
         <h2 id="trust-h">Built so you can rent without second-guessing.</h2>
-        <p>Here is what the app records and what the Faxton team reviews. A badge is a review status, not a guarantee that a property or payment is risk-free.</p>
+        <p>Renting shouldn’t mean taking everyone’s word for it. These protections are part of the app, not an extra.</p>
         <a class="btn btn-lime" href="about/#verify">How we verify <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a>
       </div>
       <ul class="trust__grid">
-        <li class="tcard reveal"><span class="trust-icon"><svg class="ic verified" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#badge"/></svg></span><div><h3>Verified badge</h3><p>Agency business details and agent identification or licence details are submitted for team review. See the checks and their limits.</p></div></li>
-        <li class="tcard reveal d1"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#mail"/></svg></span><div><h3>Email-verified accounts</h3><p>New accounts confirm their email address before they can use the app.</p></div></li>
-        <li class="tcard reveal d2"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#users"/></svg></span><div><h3>Viewing safety</h3><p>Share the details with someone you trust, check in when you arrive and check out when you’re done.</p></div></li>
-        <li class="tcard reveal d3"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#sos"/></svg></span><div><h3>Emergency button</h3><p>The emergency screen can call 112 and offer the in-app alert options. Use 112 for urgent emergencies.</p></div></li>
-        <li class="tcard reveal d4"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#fingerprint"/></svg></span><div><h3>Fingerprint app lock</h3><p>Open the app with your fingerprint, face or phone screen lock, so nobody else can.</p></div></li>
-        <li class="tcard reveal d5"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#flag"/></svg></span><div><h3>Report and block</h3><p>Report scams, fake listings or abuse. Use the in-app tools to report a listing or account and block unwanted contact.</p></div></li>
+        <li class="tcard reveal"><span class="icon-tile"><svg class="ic verified" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#badge"/></svg></span><div><h3>Verified badge</h3><p>Agents and agencies are reviewed by the Faxton team before they get the green Verified badge.</p></div></li>
+        <li class="tcard reveal d1"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#mail"/></svg></span><div><h3>Email-verified accounts</h3><p>New accounts confirm their email address before they can use the app.</p></div></li>
+        <li class="tcard reveal d2"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#users"/></svg></span><div><h3>Viewing safety</h3><p>Share the details with someone you trust, check in when you arrive and check out when you’re done.</p></div></li>
+        <li class="tcard reveal d3"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#sos"/></svg></span><div><h3>Emergency button</h3><p>One tap to call 112, alert your trusted contact, tell the Faxton team or report the agent.</p></div></li>
+        <li class="tcard reveal d4"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#fingerprint"/></svg></span><div><h3>Fingerprint app lock</h3><p>Open the app with your fingerprint, face or phone screen lock, so nobody else can.</p></div></li>
+        <li class="tcard reveal d5"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#flag"/></svg></span><div><h3>Report and block</h3><p>Report scams, fake listings or abuse. The person isn’t told it was you. Block anyone from calling you.</p></div></li>
       </ul>
-      <aside class="trust-payment-note">
-        <div><b>How rent payments work</b><p>Faxton does not collect or hold rent. Before transferring money, check that the account matches the details shown in the app or confirmed in Messages. Upload your bank reference and proof; the recipient confirms the payment in the app.</p></div>
-        <a href="billing/#payments">Read the payment steps</a>
-      </aside>
     </div>
   </div>
 </section>
@@ -183,10 +168,10 @@
       </div>
     </div>
     <ul class="roles">
-      <li class="role reveal"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#user"/></svg></span><h3>Renters</h3><p>Find a home you can trust.</p><ul><li>Search, compare and save homes</li><li>Book viewings and make offers</li><li>Pay by bank transfer and keep your receipts</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="renter">Find a Home</a></li>
-      <li class="role reveal d1"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#home"/></svg></span><h3>Home owners</h3><p>Let your property with less hassle.</p><ul><li>List your property for review</li><li>Track views, leads and viewings</li><li>Manage offers and tenants in one place</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="landlord">List a Property</a></li>
-      <li class="role reveal d2"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#building"/></svg></span><h3>Agencies</h3><p>Show clients you’re the real thing.</p><ul><li>Register your business and get verified</li><li>List homes for your clients</li><li>See your team’s listings, leads and viewings</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="agency">Register Agency</a></li>
-      <li class="role reveal d3"><span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#briefcase"/></svg></span><h3>Agents</h3><p>Build a profile renters trust.</p><ul><li>Get a Verified badge after review</li><li>Leads, clients and viewings at a glance</li><li>Chat and call renters inside the app</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="agent">Apply as an Agent</a></li>
+      <li class="role reveal"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#user"/></svg></span><h3>Renters</h3><p>Find a home you can trust.</p><ul><li>Search, compare and save homes</li><li>Book viewings and make offers</li><li>Pay by bank transfer and keep your receipts</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="renter">Get Started</a></li>
+      <li class="role reveal d1"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#home"/></svg></span><h3>Home owners</h3><p>Let your property with less hassle.</p><ul><li>List your property for review</li><li>Track views, leads and viewings</li><li>Manage offers and tenants in one place</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="landlord">Get Started</a></li>
+      <li class="role reveal d2"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#building"/></svg></span><h3>Agencies</h3><p>Show clients you’re the real thing.</p><ul><li>Register your business and get verified</li><li>List homes for your clients</li><li>See your team’s listings, leads and viewings</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="agency">Get Started</a></li>
+      <li class="role reveal d3"><span class="icon-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#briefcase"/></svg></span><h3>Agents</h3><p>Build a profile renters trust.</p><ul><li>Get a Verified badge after review</li><li>Leads, clients and viewings at a glance</li><li>Chat and call renters inside the app</li></ul><a class="btn btn-outline" href="https://faxton-rentals.web.app/app/#/onboarding/1" data-app-role="agent">Get Started</a></li>
     </ul>
   </div>
 </section>
@@ -197,12 +182,12 @@
       <div>
         <p class="eyebrow eyebrow--light">Launching in Lagos</p>
         <h2 id="lagos-h">Starting in Lagos. Built for how Nigeria rents.</h2>
-        <p>Yearly rent, caution deposits, agency and legal fees, power, security and traffic decide whether a home really works. Faxton shows them up front.</p><p class="lagos-areas"><b>Areas people compare:</b> Yaba, Ikeja, Surulere, Lekki and Victoria Island. Listing availability will depend on verified inventory as the Lagos rollout is confirmed.</p>
+        <p>Yearly rent, caution deposits, agency and legal fees, power, security and traffic decide whether a home really works. Faxton shows them up front.</p>
         <ul class="lagos-list">
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#pin"/></svg><span>We’re launching in Lagos first.</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#globe"/></svg><span>Somewhere else? You can tell us your city during onboarding, so we know where to go next.</span></li>
         </ul>
-        <div class="btn-row"><a class="btn btn-ghost btn-lg" href="about/#verify">Read our verification process</a><a class="btn btn-ghost btn-lg" href="billing/">Understand payments</a></div>
+        <div class="btn-row"><a class="btn btn-lime btn-lg" href="#waitlist">Get Started <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#arrow"/></svg></a><a class="btn btn-ghost btn-lg" href="about/">About Faxton</a></div>
       </div>
       <div class="lagos__art" aria-hidden="false"><svg viewBox="0 0 600 360" role="img" aria-label="Line drawing of a cable-stayed bridge over the Lagos lagoon at sunset" focusable="false">
   <defs><radialGradient id="sunh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b6f24a" stop-opacity=".95"/><stop offset=".55" stop-color="#34d399" stop-opacity=".25"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
@@ -237,12 +222,12 @@
             <a class="btn btn-ghost btn-lg" href="https://faxton-rentals.web.app" data-app="" target="_blank" rel="noopener">Open the web app <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#ext"/></svg></a>
           </div>
         </div>
-        <div class="dl__art dl__art-copy"><div><span class="dl__art-kicker">ONE ACCOUNT</span><strong>Continue on the device you have.</strong><p>Use the Faxton web app on mobile or desktop. Add it to your iPhone Home Screen from Safari.</p></div></div>
+        <div class="dl__art"><img src="assets/img/app-devices.webp" alt="The Faxton Rentals app on a phone and a laptop" width="900" height="711" loading="lazy" decoding="async"></div>
       </div>
       <div class="dl__panel">
-        <ul class="dl__cards" aria-label="Choose your device"><li class="dlx-group-title">Mobile</li><li><article class="dlx-card" data-g="android"><button type="button" class="dlx-head" aria-expanded="false" aria-label="Android: Get the app"><img src="assets/img/os-android.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="dlx-t"><b>Android</b><small>Get the app</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="ios"><button type="button" class="dlx-head" aria-expanded="false" aria-label="iOS: Get the app"><img src="assets/img/os-apple.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="dlx-t"><b>iOS</b><small>Get the app</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Install</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li class="dlx-group-title dlx-group-title--desktop">Desktop</li><li><article class="dlx-card" data-g="windows"><button type="button" class="dlx-head" aria-expanded="false" aria-label="Windows: Use on desktop"><img src="assets/img/os-windows.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="dlx-t"><b>Windows</b><small>Use on desktop</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="mac"><button type="button" class="dlx-head" aria-expanded="false" aria-label="macOS: Use on MacBook"><span class="dlx-tile mac"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg></span><span class="dlx-t"><b>macOS</b><small>Use on MacBook</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="linux"><button type="button" class="dlx-head" aria-expanded="false" aria-label="Linux: Use on desktop"><span class="dlx-tile tux"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><ellipse cx="16" cy="19" rx="9" ry="10" fill="#1b1b1f"/><ellipse cx="16" cy="21.5" rx="5.5" ry="6.5" fill="#f4f1ea"/><circle cx="12.6" cy="12.5" r="1.5" fill="#fff"/><circle cx="19.4" cy="12.5" r="1.5" fill="#fff"/><circle cx="12.8" cy="12.7" r=".7" fill="#111"/><circle cx="19.2" cy="12.7" r=".7" fill="#111"/><path d="M14 15.2h4l-2 2.2z" fill="#f2b233"/><ellipse cx="11.5" cy="29" rx="4" ry="1.8" fill="#f2b233"/><ellipse cx="20.5" cy="29" rx="4" ry="1.8" fill="#f2b233"/></svg></span><span class="dlx-t"><b>Linux</b><small>Use on desktop</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li></ul>
+        <ul class="dl__cards" aria-label="Choose your device"><li><article class="dlx-card" data-g="android"><button type="button" class="dlx-head" aria-expanded="false" aria-label="Android: Get the app"><img src="assets/img/os-android.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="dlx-t"><b>Android</b><small>Get the app</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="ios"><button type="button" class="dlx-head" aria-expanded="false" aria-label="iOS: Get the app"><img src="assets/img/os-apple.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="dlx-t"><b>iOS</b><small>Get the app</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Install</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="windows"><button type="button" class="dlx-head" aria-expanded="false" aria-label="Windows: Use on desktop"><img src="assets/img/os-windows.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="dlx-t"><b>Windows</b><small>Use on desktop</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="mac"><button type="button" class="dlx-head" aria-expanded="false" aria-label="macOS: Use on MacBook"><span class="dlx-tile mac"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg></span><span class="dlx-t"><b>macOS</b><small>Use on MacBook</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li><li><article class="dlx-card" data-g="linux"><button type="button" class="dlx-head" aria-expanded="false" aria-label="Linux: Use on desktop"><span class="dlx-tile tux"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><ellipse cx="16" cy="19" rx="9" ry="10" fill="#1b1b1f"/><ellipse cx="16" cy="21.5" rx="5.5" ry="6.5" fill="#f4f1ea"/><circle cx="12.6" cy="12.5" r="1.5" fill="#fff"/><circle cx="19.4" cy="12.5" r="1.5" fill="#fff"/><circle cx="12.8" cy="12.7" r=".7" fill="#111"/><circle cx="19.2" cy="12.7" r=".7" fill="#111"/><path d="M14 15.2h4l-2 2.2z" fill="#f2b233"/><ellipse cx="11.5" cy="29" rx="4" ry="1.8" fill="#f2b233"/><ellipse cx="20.5" cy="29" rx="4" ry="1.8" fill="#f2b233"/></svg></span><span class="dlx-t"><b>Linux</b><small>Use on desktop</small></span><span class="dlx-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#download"/></svg> Download</span><span class="dlx-chev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/img/sprite.svg#chev"/></svg></span></button></article></li></ul>
         <div class="dlx-slot" aria-live="polite"></div>
-        <div class="dlx-static"><p><b>Mobile:</b> Android users can open the web app or use the Android package when available. On iPhone, open the web app in Safari, tap Share, then Add to Home Screen.</p><p><b>Desktop:</b> Use the web app in your browser. Desktop installers appear here only when a signed release is published.</p><a href="https://faxton-rentals.web.app/app/#/onboarding/1" target="_blank" rel="noopener">Open Faxton account setup</a></div><noscript><p class="dlx-how">JavaScript is off. You can still <a href="https://faxton-rentals.web.app/app/">open the Faxton web app</a>. On iPhone, open it in Safari and use Share → Add to Home Screen.</p></noscript>
+        <noscript><p class="dlx-how">Turn on JavaScript to see the download links, or open the web app instead.</p></noscript>
       </div>
     </div>
   </div>
@@ -257,7 +242,7 @@
       <div class="btn-row"><a class="btn btn-outline" href="contact/">Contact us</a></div>
     </div>
     <div class="faq reveal d1">
-      <details open><summary>When does Faxton Rentals launch?</summary><div class="ans"><p>Lagos is the first launch market, but we haven’t announced a public launch date. You can create an account now; this does not place you in an early-access queue or guarantee priority. Listing availability will be communicated as the Lagos rollout is confirmed.</p></div></details><details><summary>Is Faxton free for renters?</summary><div class="ans"><p>Yes. Searching, chatting, booking viewings and making offers cost renters nothing. See the <a href="billing/">Billing page</a> for how rent payments work.</p></div></details><details><summary>Which devices can I use it on?</summary><div class="ans"><p>Android, iPhone (add it to your Home Screen from Safari), Windows, Mac and Linux, or any modern web browser. Use the download section above to pick your device.</p></div></details><details><summary>What happens to my email address?</summary><div class="ans"><p>We use it to manage your Faxton Rentals account and respond when you contact us. This website runs no ads and no tracking. Read our <a href="privacy/">Privacy Policy</a>.</p></div></details><details><summary>I’m an agent, agency or home owner. Can I list homes?</summary><div class="ans"><p>Owners, agencies and agents can create accounts now. Listing access will open as the Lagos rollout is confirmed. Agency and agent details are reviewed before a Verified badge is issued.</p></div></details><details><summary>How do I pay rent?</summary><div class="ans"><p>You pay the owner or agent directly by bank transfer; Faxton does not hold the rent or collect card details. Only pay to the account shown in the app or confirmed in Messages. Upload your bank reference and proof so the recipient can confirm it. A receipt records confirmation; it is not escrow or a guarantee of property ownership. <a href="billing/">Read how payments work</a>.</p></div></details>
+      <details open><summary>When does Faxton Rentals launch?</summary><div class="ans"><p>We’re launching in Lagos first. We haven’t announced a date yet. Create an account to get started with Faxton Rentals.</p></div></details><details><summary>Is Faxton free for renters?</summary><div class="ans"><p>Yes. Searching, chatting, booking viewings and making offers cost renters nothing. See the <a href="billing/">Billing page</a> for how rent payments work.</p></div></details><details><summary>Which devices can I use it on?</summary><div class="ans"><p>Android, iPhone (add it to your Home Screen from Safari), Windows, Mac and Linux, or any modern web browser. Use the download section above to pick your device.</p></div></details><details><summary>What happens to my email address?</summary><div class="ans"><p>We use it to manage your Faxton Rentals account and respond when you contact us. This website runs no ads and no tracking. Read our <a href="privacy/">Privacy Policy</a>.</p></div></details><details><summary>I’m an agent, agency or home owner. Can I list homes?</summary><div class="ans"><p>Yes, once we launch. Agents and agencies are verified by the Faxton team first, and listings are reviewed before they go live. Choose your role when you create your Faxton account.</p></div></details><details><summary>How do I pay rent?</summary><div class="ans"><p>You pay the owner or agent directly, usually by bank transfer, then upload your proof of payment in the app. Faxton doesn’t collect card details. <a href="billing/">Read how payments work</a>.</p></div></details>
     </div>
   </div>
 </section>
@@ -265,7 +250,7 @@
 <section class="section section--tight section--tint" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="cta-band reveal">
-      
+      <div class="cta-band__bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776482128012-a47f853abd57?auto=format&fit=crop&w=1600&h=740&q=84" alt="" width="1300" height="600" loading="lazy" decoding="async"></div>
       <div>
         <span class="logo-mini"><svg class="logo-svg" viewBox="570 235 415 355" width="35" height="30" aria-hidden="true" focusable="false"><path class="lg-a" d="M576 242H803L745 316H651V377H775V411L651 455V581H576Z"/><path class="lg-b" d="M702 455L775 429V581H702Z"/><path class="lg-b" d="M825 242H860C915 242 958 290 958 346C958 395 925 430 884 441L977 581H885L793 443V377H847C865 377 878 363 878 346C878 329 865 316 847 316H766Z"/></svg><span class="logo-word"><b>Faxton</b> Rentals</span></span>
         <h2 id="cta-h">Faxton is opening in Lagos first.</h2>
@@ -287,7 +272,7 @@
       <nav class="sf-links" aria-label="Legal and help"><a href="https://faxton-rentals.web.app/#/help" data-app="/#/help" target="_blank" rel="noopener">Support <svg class="sf-ext" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a><a href="privacy/">Privacy Policy <svg class="sf-ext" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a><a href="https://faxton-rentals.web.app/#/terms" data-app="/#/terms" target="_blank" rel="noopener">Terms of Use <svg class="sf-ext" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a><a href="https://faxton-rentals.web.app/#/license" data-app="/#/license" target="_blank" rel="noopener">License <svg class="sf-ext" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></nav>
       <nav class="sf-links" aria-label="Privacy and app"><button type="button" class="sf-choices" data-choices><span class="sf-tog" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Your Privacy Choices <svg class="sf-ext" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></button><a href="#download" data-get-app>Get the app <svg class="sf-ext" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></nav>
     </div>
-    <div class="sf-brand"><span class="sf-mark"><svg class="logo-svg" viewBox="570 235 415 355" width="56" height="48" aria-hidden="true" focusable="false"><path class="lg-a" d="M576 242H803L745 316H651V377H775V411L651 455V581H576Z"/><path class="lg-b" d="M702 455L775 429V581H702Z"/><path class="lg-b" d="M825 242H860C915 242 958 290 958 346C958 395 925 430 884 441L977 581H885L793 443V377H847C865 377 878 363 878 346C878 329 865 316 847 316H766Z"/></svg></span><b>FAXTON <span>RENTALS</span></b><small>© <span data-year>2026</span> Faxton Solutions. All rights reserved. </small></div>
+    <div class="sf-brand"><span class="sf-mark"><svg class="logo-svg" viewBox="570 235 415 355" width="56" height="48" aria-hidden="true" focusable="false"><path class="lg-a" d="M576 242H803L745 316H651V377H775V411L651 455V581H576Z"/><path class="lg-b" d="M702 455L775 429V581H702Z"/><path class="lg-b" d="M825 242H860C915 242 958 290 958 346C958 395 925 430 884 441L977 581H885L793 443V377H847C865 377 878 363 878 346C878 329 865 316 847 316H766Z"/></svg></span><b>FAXTON <span>RENTALS</span></b><small>© <span data-year>2026</span> Faxton Solutions. All rights reserved. <span class="sf-ver">Version <span data-version>2026-10-22.1</span></span></small></div>
   </div>
 </footer>
 </body>
