@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24.21.0
-      - name: Install locked dependencies
+      - name: Generate a temporary lockfile for dependency auditing
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Install dependencies
         run: npm ci --ignore-scripts
       - name: Check dependency advisories
         run: npm audit --audit-level=high
