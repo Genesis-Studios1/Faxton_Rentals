@@ -1,0 +1,46 @@
+name: Format and validate readable-code branch
+
+on:
+  push:
+    branches: [chore/readable-code]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: faxton-public-site-readable-code
+  cancel-in-progress: false
+
+jobs:
+  format-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+          ref: chore/readable-code
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - name: Format tracked source files
+        run: npx --yes prettier@3.6.2 --write "**/*.{js,mjs,cjs,css,html,json,md,yml,yaml,webmanifest}" --ignore-path .prettierignore
+      - name: Check patch whitespace
+        run: git diff --check
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run website regression and link checks
+        run: npm test
+      - name: Parse JavaScript source files
+        run: find assets/js admin functions tests tools -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check
+      - name: Commit formatting-only changes
+        run: |
+          if git diff --quiet; then
+            echo "All tracked source files already match the formatter."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "style: format Faxton public website source for readability"
+          git push origin chore/readable-code
