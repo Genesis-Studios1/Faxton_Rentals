@@ -15,10 +15,23 @@ const DEFAULTS = {
 
 const raw = (typeof window !== "undefined" && window.FAXTON_SITE) || {};
 const str = (v, d = "") => (typeof v === "string" ? v.trim() : d);
+const httpsUrl = (value, fallback = "") => {
+  const candidate = str(value);
+  if (!candidate) return fallback;
+  try {
+    const url = new URL(candidate);
+    if (url.protocol !== "https:" || url.username || url.password) return fallback;
+    let normalized = candidate;
+    while (normalized.endsWith("/")) normalized = normalized.slice(0, -1);
+    return normalized;
+  } catch {
+    return fallback;
+  }
+};
 
 export const CONFIG = Object.freeze({
-  SITE_URL: str(raw.SITE_URL, DEFAULTS.SITE_URL).replace(/\/+$/, ""),
-  APP_URL: str(raw.APP_URL, DEFAULTS.APP_URL).replace(/\/+$/, "") || DEFAULTS.APP_URL,
+  SITE_URL: httpsUrl(raw.SITE_URL, DEFAULTS.SITE_URL),
+  APP_URL: httpsUrl(raw.APP_URL, DEFAULTS.APP_URL) || DEFAULTS.APP_URL,
   SUPPORT_EMAIL: str(raw.SUPPORT_EMAIL),
   PHONE: str(raw.PHONE),
   WHATSAPP: str(raw.WHATSAPP).replace(/\D/g, ""),
