@@ -2,32 +2,56 @@
 import { CONFIG, safeUrl } from "./config.js";
 import { $, $$, esc, icon, store, toast } from "./ui.js";
 
-const NAMES = { instagram: "Instagram", linkedin: "LinkedIn", x: "X", youtube: "YouTube", tiktok: "TikTok", pinterest: "Pinterest" };
+const NAMES = {
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  x: "X",
+  youtube: "YouTube",
+  tiktok: "TikTok",
+  pinterest: "Pinterest",
+};
 // Keys this site remembers on the visitor's own device (listed in the privacy window and cleared by its button).
 export const STORAGE_KEYS = ["fxr.joined", "fxr.lastMessage", "fxr.release"];
 
 export function initFooter() {
   // year and version
-  $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
-  $$("[data-version]").forEach((el) => { el.textContent = CONFIG.SITE_VERSION; });
+  $$("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+  $$("[data-version]").forEach((el) => {
+    el.textContent = CONFIG.SITE_VERSION;
+  });
 
   // links into the app (Support, Privacy, Terms, Licence, Help centre) follow APP_URL
-  $$("a[data-app]").forEach((a) => { a.href = CONFIG.APP_URL + a.dataset.app; });
+  $$("a[data-app]").forEach((a) => {
+    a.href = CONFIG.APP_URL + a.dataset.app;
+  });
 
   // social icons: real address when set, otherwise a friendly "coming soon"
   $$("a[data-social]").forEach((a) => {
-    const key = a.dataset.social, url = safeUrl(CONFIG.SOCIALS[key]);
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${NAMES[key]} (opens in a new tab)`); }
-    else a.addEventListener("click", (e) => { e.preventDefault(); toast(`Our ${NAMES[key]} page is coming soon.`); });
+    const key = a.dataset.social,
+      url = safeUrl(CONFIG.SOCIALS[key]);
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", `${NAMES[key]} (opens in a new tab)`);
+    } else
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        toast(`Our ${NAMES[key]} page is coming soon.`);
+      });
   });
 
   $$("[data-choices]").forEach((b) => b.addEventListener("click", openPrivacyChoices));
 
   // Open the shared device picker from every page, not only pages with a download section.
-  $$("a[data-get-app]").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault();
-    document.dispatchEvent(new CustomEvent("fx:open-download"));
-  }));
+  $$("a[data-get-app]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.dispatchEvent(new CustomEvent("fx:open-download"));
+    })
+  );
 }
 
 function openPrivacyChoices() {
@@ -50,8 +74,13 @@ function openPrivacyChoices() {
       <div class="fx-modal__act"><button type="button" class="btn btn-dark" data-close>Done</button></div>
     </div>`;
     document.body.append(dlg);
-    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
-    $("[data-clear]", dlg).addEventListener("click", () => { STORAGE_KEYS.forEach((k) => store.del(k)); toast("Done. This site has nothing stored on your device now."); });
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+    });
+    $("[data-clear]", dlg).addEventListener("click", () => {
+      STORAGE_KEYS.forEach((k) => store.del(k));
+      toast("Done. This site has nothing stored on your device now.");
+    });
   }
   if (typeof dlg.showModal === "function") dlg.showModal();
   else dlg.setAttribute("open", "");

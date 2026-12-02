@@ -1,0 +1,34 @@
+name: Security audit and public website validation
+
+on:
+  push:
+    branches: [security/audit-hardening]
+  pull_request:
+    branches: [chore/readable-code]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+      - name: Generate a temporary lockfile for dependency auditing
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Check dependency advisories
+        run: npm audit --audit-level=high
+      - name: Install Chromium for browser regression tests
+        run: npx playwright install --with-deps chromium
+      - name: Run waitlist, download and local-link checks
+        run: npm test
+      - name: Parse JavaScript source files
+        run: find assets/js admin/waitlist functions tests tools -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check
+      - name: Run browser regression tests
+        run: npm run test:browser

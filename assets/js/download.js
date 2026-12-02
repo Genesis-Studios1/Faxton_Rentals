@@ -24,7 +24,9 @@ function load(force = false) {
       notify();
       return latest;
     })
-    .finally(() => { if (loading === request) loading = null; });
+    .finally(() => {
+      if (loading === request) loading = null;
+    });
   loading = request;
   return request;
 }
@@ -34,9 +36,15 @@ let activeOpenDetected = null;
 const notify = () => listeners.forEach((f) => f());
 
 // Keep document-level listeners single-instance when the router revisits the download panel.
-document.addEventListener("fx:pagewillchange", () => { listeners.clear(); activeOpenDetected = null; });
+document.addEventListener("fx:pagewillchange", () => {
+  listeners.clear();
+  activeOpenDetected = null;
+});
 document.addEventListener("fx:open-download", () => {
-  if (activeOpenDetected) { activeOpenDetected(); return; }
+  if (activeOpenDetected) {
+    activeOpenDetected();
+    return;
+  }
   const root = document.body.dataset.root || "";
   const target = new URL(root + "#download", window.location.href);
   if (target.pathname === window.location.pathname) {
@@ -46,30 +54,54 @@ document.addEventListener("fx:open-download", () => {
   }
   window.location.assign(target.href);
 });
-document.addEventListener("click", (event) => {
-  if (event.target.closest?.(".dlx-head, [data-dl-now]")) load();
-}, { capture: true });
+document.addEventListener(
+  "click",
+  (event) => {
+    if (event.target.closest?.(".dlx-head, [data-dl-now]")) load();
+  },
+  { capture: true }
+);
 
 function sheetHtml(g) {
   const { phase, release, stale } = latest;
-  const rows = g.opts.map(([key, tag, name, sub]) => {
-    if (key === "#safari") return `<button type="button" class="dlx-opt" data-safari><span class="dlx-file">${tag}</span><span class="dlx-ot"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${icon("chev")}</button>`;
-    const f = release?.files?.[key];
-    const detail = f ? [sub, release.version ? "v" + release.version : "", fmtSize(f.size)].filter(Boolean).join(" · ")
-      : phase === "loading" ? "Checking the latest version…"
-      : phase === "offline" ? "Couldn’t reach the download server"
-      : "Not available yet";
-    const inner = `<span class="dlx-file">${esc(tag)}</span><span class="dlx-ot"><b>${esc(name)}</b><small>${esc(detail)}</small></span>${f ? icon("chev") : ""}`;
-    return f ? `<a class="dlx-opt" href="${esc(f.url)}" rel="noopener" download>${inner}</a>` : `<div class="dlx-opt off" role="note">${inner}</div>`;
-  }).join("");
-  const retry = phase === "offline" ? `<button type="button" class="dlx-retry" data-retry>Try again</button>` : "";
-  const meta = phase === "ok" && release?.version ? `<p class="dlx-meta">Latest version ${esc(release.version)}${stale ? ". Showing the last version we saw, because GitHub could not be reached." : ""}</p>` : "";
+  const rows = g.opts
+    .map(([key, tag, name, sub]) => {
+      if (key === "#safari")
+        return `<button type="button" class="dlx-opt" data-safari><span class="dlx-file">${tag}</span><span class="dlx-ot"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${icon("chev")}</button>`;
+      const f = release?.files?.[key];
+      const detail = f
+        ? [sub, release.version ? "v" + release.version : "", fmtSize(f.size)]
+            .filter(Boolean)
+            .join(" · ")
+        : phase === "loading"
+          ? "Checking the latest version…"
+          : phase === "offline"
+            ? "Couldn’t reach the download server"
+            : "Not available yet";
+      const inner = `<span class="dlx-file">${esc(tag)}</span><span class="dlx-ot"><b>${esc(name)}</b><small>${esc(detail)}</small></span>${f ? icon("chev") : ""}`;
+      return f
+        ? `<a class="dlx-opt" href="${esc(f.url)}" rel="noopener" download>${inner}</a>`
+        : `<div class="dlx-opt off" role="note">${inner}</div>`;
+    })
+    .join("");
+  const retry =
+    phase === "offline"
+      ? `<button type="button" class="dlx-retry" data-retry>Try again</button>`
+      : "";
+  const meta =
+    phase === "ok" && release?.version
+      ? `<p class="dlx-meta">Latest version ${esc(release.version)}${stale ? ". Showing the last version we saw, because GitHub could not be reached." : ""}</p>`
+      : "";
   return `<div class="dlx-sheet" role="group" aria-label="${esc(g.title)}"><header><b>${esc(g.title)}</b><button type="button" class="dlx-x" aria-label="Close">${icon("x")}</button></header>${rows}${retry}${meta}</div>`;
 }
 
 function iosHow() {
   let host = CONFIG.APP_URL;
-  try { host = new URL(CONFIG.APP_URL).host; } catch { /* keep the raw value */ }
+  try {
+    host = new URL(CONFIG.APP_URL).host;
+  } catch {
+    /* keep the raw value */
+  }
   return `<header><b>Add to Home Screen</b><button type="button" class="dlx-x" aria-label="Close">${icon("x")}</button></header><p class="dlx-how">On your iPhone, open <b>${esc(host)}</b> in <b>Safari</b>, tap the <b>Share</b> button, then choose <b>Add to Home Screen</b>. You get the full app, no store needed.</p><a class="dlx-opt" href="${esc(CONFIG.APP_URL)}" target="_blank" rel="noopener"><span class="dlx-file">WEB</span><span class="dlx-ot"><b>Open the web app</b><small>${esc(host)}</small></span>${icon("chev")}</a>`;
 }
 
@@ -82,7 +114,10 @@ function mountPicker(root) {
   const closeSheet = (restore = false) => {
     const was = openId;
     $$(".dlx-sheet", root).forEach((x) => x.remove());
-    cards.forEach((c) => { c.classList.remove("open"); $(".dlx-head", c).setAttribute("aria-expanded", "false"); });
+    cards.forEach((c) => {
+      c.classList.remove("open");
+      $(".dlx-head", c).setAttribute("aria-expanded", "false");
+    });
     openId = "";
     if (restore && was) $(`.dlx-card[data-g="${was}"] .dlx-head`, root)?.focus();
   };
@@ -90,15 +125,22 @@ function mountPicker(root) {
   const wireSheet = (sh, g) => {
     $(".dlx-x", sh)?.addEventListener("click", () => closeSheet(true));
     $("[data-retry]", sh)?.addEventListener("click", () => load(true));
-    $("[data-safari]", sh)?.addEventListener("click", () => { sh.innerHTML = iosHow(); $(".dlx-x", sh).addEventListener("click", () => closeSheet(true)); $(".dlx-opt", sh)?.focus(); });
+    $("[data-safari]", sh)?.addEventListener("click", () => {
+      sh.innerHTML = iosHow();
+      $(".dlx-x", sh).addEventListener("click", () => closeSheet(true));
+      $(".dlx-opt", sh)?.focus();
+    });
   };
 
   const open = (id, { focus = true, scroll = true } = {}) => {
-    const g = GROUPS.find((x) => x.id === id), card = $(`.dlx-card[data-g="${id}"]`, root);
+    const g = GROUPS.find((x) => x.id === id),
+      card = $(`.dlx-card[data-g="${id}"]`, root);
     if (!g || !card) return;
     closeSheet();
-    card.classList.add("open"); $(".dlx-head", card).setAttribute("aria-expanded", "true");
-    const wrap = document.createElement("div"); wrap.innerHTML = sheetHtml(g);
+    card.classList.add("open");
+    $(".dlx-head", card).setAttribute("aria-expanded", "true");
+    const wrap = document.createElement("div");
+    wrap.innerHTML = sheetHtml(g);
     const sh = wrap.firstElementChild;
     if (mobile() || !slot) card.append(sh);
     else {
@@ -106,24 +148,38 @@ function mountPicker(root) {
     }
     openId = id;
     wireSheet(sh, g);
-    if (focus) (focusables(sh).find((el) => el.classList.contains("dlx-opt")) || $(".dlx-x", sh))?.focus({ preventScroll: true });
+    if (focus)
+      (focusables(sh).find((el) => el.classList.contains("dlx-opt")) || $(".dlx-x", sh))?.focus({
+        preventScroll: true,
+      });
     if (scroll) sh.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
 
   cards.forEach((card) => {
-    const head = $(".dlx-head", card), id = card.dataset.g;
+    const head = $(".dlx-head", card),
+      id = card.dataset.g;
     head.addEventListener("click", () => (openId === id ? closeSheet() : open(id)));
   });
-  root.addEventListener("keydown", (e) => { if (e.key === "Escape" && openId) { e.stopPropagation(); closeSheet(true); } });
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && openId) {
+      e.stopPropagation();
+      closeSheet(true);
+    }
+  });
 
   // keep an open sheet up to date when the release answer arrives or is retried
   listeners.add(() => {
     if (!openId || !root.isConnected) return;
-    const sh = $(".dlx-sheet", root); if (!sh) return;
-    const g = GROUPS.find((x) => x.id === openId); if (!g) return;
+    const sh = $(".dlx-sheet", root);
+    if (!sh) return;
+    const g = GROUPS.find((x) => x.id === openId);
+    if (!g) return;
     if (sh.querySelector(".dlx-how")) return; // keep the iOS how-to text as it is
-    const wrap = document.createElement("div"); wrap.innerHTML = sheetHtml(g);
-    const fresh = wrap.firstElementChild; sh.replaceWith(fresh); wireSheet(fresh, g);
+    const wrap = document.createElement("div");
+    wrap.innerHTML = sheetHtml(g);
+    const fresh = wrap.firstElementChild;
+    sh.replaceWith(fresh);
+    wireSheet(fresh, g);
   });
 
   // window resize between phone and desktop layouts: close, so the sheet never sits in the wrong place
@@ -138,24 +194,42 @@ function mountPicker(root) {
     const target = hot || (mobile() ? "android" : "windows");
     const sec = root.closest("[data-download]") || root;
     const r = sec.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (r.top < 0 || r.bottom > window.innerHeight)
+      sec.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => open(target, { scroll: false }), 250);
   };
-  activeOpenDetected = () => { if (root.isConnected && root.closest("[data-download]")) openDetected(); };
-  $$("[data-dl-now]", root.closest("[data-download]") || root).forEach((b) => b.addEventListener("click", openDetected));
+  activeOpenDetected = () => {
+    if (root.isConnected && root.closest("[data-download]")) openDetected();
+  };
+  $$("[data-dl-now]", root.closest("[data-download]") || root).forEach((b) =>
+    b.addEventListener("click", openDetected)
+  );
 }
 
 export function initDownload() {
   const roots = $$("[data-download]");
-  if (!roots.length) { activeOpenDetected = null; return; }
+  if (!roots.length) {
+    activeOpenDetected = null;
+    return;
+  }
   const freshRoots = roots.filter((root) => !mountedRoots.has(root));
   if (!freshRoots.length) return;
   freshRoots.forEach((root) => mountedRoots.add(root));
   // fetch lazily: when the section gets close to the screen, or right away if it is already near
-  const start = () => { if (!loading) load(); };
+  const start = () => {
+    if (!loading) load();
+  };
   freshRoots.forEach((r) => mountPicker(r));
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { start(); io.disconnect(); } }, { rootMargin: "400px 0px" });
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          start();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
     freshRoots.forEach((r) => io.observe(r));
   } else start();
   // #download in the address bar

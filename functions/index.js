@@ -16,9 +16,17 @@ function field(data, key) {
 }
 
 function escapeHtml(value) {
-  return String(value).replace(/[&<>\"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[c]);
+  return String(value).replace(
+    /[&<>\"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c]
+  );
 }
 
 exports.notifyWaitlistSignup = onDocumentCreated(
@@ -50,7 +58,7 @@ exports.notifyWaitlistSignup = onDocumentCreated(
       `City: ${city}`,
       `Joined: ${createdAt}`,
       "",
-      "Open the Faxton Rentals admin dashboard to review signups."
+      "Open the Faxton Rentals admin dashboard to review signups.",
     ].join("\n");
 
     const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#17382c">

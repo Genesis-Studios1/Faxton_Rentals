@@ -14,8 +14,11 @@ export function initFeatureDemo() {
   let voiceTimer = 0;
   let autoStarted = false;
 
-  const stamp = () => new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }).format(new Date());
-  const scrollToLatest = () => { thread.scrollTop = thread.scrollHeight; };
+  const stamp = () =>
+    new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  const scrollToLatest = () => {
+    thread.scrollTop = thread.scrollHeight;
+  };
   const notify = (message) => {
     notice.textContent = message;
     notice.classList.add("is-visible");
@@ -55,13 +58,22 @@ export function initFeatureDemo() {
   };
   const reply = (text) => {
     const typing = showTyping();
-    replyTimer = window.setTimeout(() => {
-      typing.remove();
-      addMessage(text, "incoming");
-    }, reduceMotion ? 120 : 850);
+    replyTimer = window.setTimeout(
+      () => {
+        typing.remove();
+        addMessage(text, "incoming");
+      },
+      reduceMotion ? 120 : 850
+    );
   };
-  const updateSend = () => { send.disabled = !input.value.trim(); };
-  const resetReply = () => { window.clearTimeout(replyTimer); const pending = thread.querySelector('[data-demo-typing]'); if (pending) pending.remove(); };
+  const updateSend = () => {
+    send.disabled = !input.value.trim();
+  };
+  const resetReply = () => {
+    window.clearTimeout(replyTimer);
+    const pending = thread.querySelector("[data-demo-typing]");
+    if (pending) pending.remove();
+  };
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -74,9 +86,12 @@ export function initFeatureDemo() {
     const responses = [
       "Thanks, Amaka. I’ll check that and get back to you here.",
       "That works for me. I can share the details right here.",
-      "No problem — I’ll send the property information in this chat."
+      "No problem — I’ll send the property information in this chat.",
     ];
-    replyTimer = window.setTimeout(() => reply(responses[Math.floor(Math.random() * responses.length)]), 420);
+    replyTimer = window.setTimeout(
+      () => reply(responses[Math.floor(Math.random() * responses.length)]),
+      420
+    );
   });
 
   input.addEventListener("input", updateSend);
@@ -88,7 +103,8 @@ export function initFeatureDemo() {
       } else if (action === "attach") {
         const file = document.createElement("article");
         file.className = "frf-msg frf-msg--outgoing frf-msg--attachment";
-        file.innerHTML = '<span class="frf-demo-doc" aria-hidden="true">PDF</span><span class="frf-demo-doc-copy"><b>Property floor plan.pdf</b><small>471 KB · Sample file</small></span>';
+        file.innerHTML =
+          '<span class="frf-demo-doc" aria-hidden="true">PDF</span><span class="frf-demo-doc-copy"><b>Property floor plan.pdf</b><small>471 KB · Sample file</small></span>';
         const time = document.createElement("time");
         time.textContent = stamp() + " · demo";
         file.append(time);
@@ -117,12 +133,17 @@ export function initFeatureDemo() {
         : '<use href="../assets/img/sprite.svg#play"/>';
       notify(playing ? "Playing sample voice note…" : "Voice note paused.");
       window.clearTimeout(voiceTimer);
-      if (playing) voiceTimer = window.setTimeout(() => {
-        voice.classList.remove("is-playing");
-        voice.setAttribute("aria-pressed", "false");
-        voice.querySelector("[data-voice-icon]").innerHTML = '<use href="../assets/img/sprite.svg#play"/>';
-        notify("Sample voice note finished.");
-      }, reduceMotion ? 500 : 2300);
+      if (playing)
+        voiceTimer = window.setTimeout(
+          () => {
+            voice.classList.remove("is-playing");
+            voice.setAttribute("aria-pressed", "false");
+            voice.querySelector("[data-voice-icon]").innerHTML =
+              '<use href="../assets/img/sprite.svg#play"/>';
+            notify("Sample voice note finished.");
+          },
+          reduceMotion ? 500 : 2300
+        );
     });
   }
 
@@ -134,20 +155,26 @@ export function initFeatureDemo() {
     window.setTimeout(() => {
       if (!root.isConnected) return;
       const typing = showTyping();
-      window.setTimeout(() => {
-        if (!root.isConnected) return;
-        typing.remove();
-        addMessage("I can send the floor plan here too, Amaka.", "incoming");
-      }, reduceMotion ? 120 : 950);
+      window.setTimeout(
+        () => {
+          if (!root.isConnected) return;
+          typing.remove();
+          addMessage("I can send the floor plan here too, Amaka.", "incoming");
+        },
+        reduceMotion ? 120 : 950
+      );
     }, reducedDelay);
   };
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        playIntro();
-        observer.disconnect();
-      }
-    }, { threshold: 0.22 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          playIntro();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.22 }
+    );
     observer.observe(root);
   } else {
     window.setTimeout(playIntro, 600);

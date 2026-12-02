@@ -6,15 +6,15 @@ The site shares product information, lets people **join the waitlist**, and lets
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no analytics, no cookies, no third-party scripts.
 
-| Page | Folder |
-|---|---|
-| Home | `index.html` |
-| Features | `features/` |
-| Contact us | `contact/` |
-| About us | `about/` |
-| Billing | `billing/` |
-| Privacy Policy | `privacy/` |
-| Not found | `404.html` |
+| Page           | Folder       |
+| -------------- | ------------ |
+| Home           | `index.html` |
+| Features       | `features/`  |
+| Contact us     | `contact/`   |
+| About us       | `about/`     |
+| Billing        | `billing/`   |
+| Privacy Policy | `privacy/`   |
+| Not found      | `404.html`   |
 
 ## Run it on your computer
 
@@ -29,17 +29,17 @@ Do not open `index.html` by double-clicking it: browsers block JavaScript module
 
 Open **`assets/site-config.js`**. Everything is empty on purpose, because nothing here may be invented:
 
-| Setting | What it does when set | When empty |
-|---|---|---|
-| `SUPPORT_EMAIL` | Email card on Contact, and used in error messages | Card hidden |
-| `PHONE` | Phone card on Contact | Card hidden |
-| `WHATSAPP` (digits, e.g. `2348000000000`) | WhatsApp card on Contact | Card hidden |
-| `ADDRESS` | "Our office" card on Contact | Card hidden |
-| `SOCIALS` (`instagram`, `linkedin`, `x`, `youtube`, `tiktok`, `pinterest`) | The footer icon opens that page | Icon shows "coming soon" |
-| `APP_URL` | Where Support, Privacy, Terms, License, "Help centre" and "Open the web app" go | Defaults to `https://faxton-rentals.web.app` |
-| `RELEASES_REPO` | The public GitHub repository whose latest release holds the app files | Defaults to `musazaneerah4-crypto/Faxton-Rentals-Downloads` |
-| `SITE_URL` | Used for the share link after joining the waitlist | The visitor's current address |
-| `SITE_VERSION` | Shown in the footer | |
+| Setting                                                                    | What it does when set                                                           | When empty                                                  |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `SUPPORT_EMAIL`                                                            | Email card on Contact, and used in error messages                               | Card hidden                                                 |
+| `PHONE`                                                                    | Phone card on Contact                                                           | Card hidden                                                 |
+| `WHATSAPP` (digits, e.g. `2348000000000`)                                  | WhatsApp card on Contact                                                        | Card hidden                                                 |
+| `ADDRESS`                                                                  | "Our office" card on Contact                                                    | Card hidden                                                 |
+| `SOCIALS` (`instagram`, `linkedin`, `x`, `youtube`, `tiktok`, `pinterest`) | The footer icon opens that page                                                 | Icon shows "coming soon"                                    |
+| `APP_URL`                                                                  | Where Support, Privacy, Terms, License, "Help centre" and "Open the web app" go | Defaults to `https://faxton-rentals.web.app`                |
+| `RELEASES_REPO`                                                            | The public GitHub repository whose latest release holds the app files           | Defaults to `musazaneerah4-crypto/Faxton-Rentals-Downloads` |
+| `SITE_URL`                                                                 | Used for the share link after joining the waitlist                              | The visitor's current address                               |
+| `SITE_VERSION`                                                             | Shown in the footer                                                             |                                                             |
 
 "Lagos, Nigeria" and the "Open the app Help centre" card on the Contact page are always shown.
 
@@ -49,14 +49,14 @@ The form posts straight to Cloud Firestore (project `faxton-rentals`) over its R
 (`assets/site-config.js`, the same key as `public/js/firebase.js` in the app; access is controlled by Firestore rules, not by hiding the key).
 No SDK is loaded.
 
-* **Waitlist**: `POST .../documents/waitlist?documentId=<id>` where `<id>` is the first 32 hex characters of
+- **Waitlist**: `POST .../documents/waitlist?documentId=<id>` where `<id>` is the first 32 hex characters of
   SHA-256(lowercased, trimmed email). One address can only be on the list once. Fields: `name`, `email`, `role`
   (`renter|owner|agency|agent`), `city`, `source` (`website`), `createdAt`. HTTP 409 means "already on the list".
-* **Contact form**: `POST .../documents/siteMessages` with `name`, `email`, `subject`
+- **Contact form**: `POST .../documents/siteMessages` with `name`, `email`, `subject`
   (General question, Support, List my property, Press, Other), `message` (max 2000), `source`, `createdAt`.
-* Nothing else is stored. Each form has a hidden honeypot field, the contact form allows one message per 30 seconds per browser,
+- Nothing else is stored. Each form has a hidden honeypot field, the contact form allows one message per 30 seconds per browser,
   both forms apply a 30-second per-browser retry delay, and if a request fails the visitor sees a clear retry/contact message (the site never crashes). The browser delay is a usability safeguard, not server-side abuse protection.
-* The browser remembers only two small things in `localStorage` (that you joined; when you last sent a message). The "Your Privacy Choices"
+- The browser remembers only two small things in `localStorage` (that you joined; when you last sent a message). The "Your Privacy Choices"
   window explains this and can clear them.
 
 **Where to see signups:** open the Faxton app as the owner/admin and go to **Admin console > Support > Waitlist**.
@@ -110,12 +110,12 @@ safe pattern fallback), and show "Not available yet" for anything that is not in
 
 ## Pictures and screenshots
 
-* `assets/img/hero/`: crops of the hero photo at the sizes each page needs.
-* `assets/img/app/app-*.webp`: **real screenshots of the Faxton app** (390 x 844 at 2x) captured with Playwright against the app running
+- `assets/img/hero/`: crops of the hero photo at the sizes each page needs.
+- `assets/img/app/app-*.webp`: **real screenshots of the Faxton app** (390 x 844 at 2x) captured with Playwright against the app running
   with sample data, then shown inside a CSS phone frame. To refresh them, capture new screenshots at the same size and overwrite the files.
-* `assets/img/app/*.webp` (photos), `os-*.webp`, `app-devices.webp`: copied from the app.
-* `assets/logo/`: the FR mark and the wordmark lockup as SVG, in white, mint and brand green. `assets/icons/`: favicons and app icons from the app.
-* `assets/og-image.jpg`: 1200 x 630 share card (hero photo + logo + headline).
+- `assets/img/app/*.webp` (photos), `os-*.webp`, `app-devices.webp`: copied from the app.
+- `assets/logo/`: the FR mark and the wordmark lockup as SVG, in white, mint and brand green. `assets/icons/`: favicons and app icons from the app.
+- `assets/og-image.jpg`: 1200 x 630 share card (hero photo + logo + headline).
 
 ## Property photo credits
 
