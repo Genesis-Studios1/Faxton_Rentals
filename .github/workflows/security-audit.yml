@@ -43,7 +43,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run waitlist, download and local-link checks
         run: npm test
-      - name: Run browser regression tests
-        run: npm run test:browser
       - name: Parse JavaScript source files
         run: find assets/js admin/waitlist functions tests tools -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check
+      - name: Run browser regression tests
+        run: npm run test:browser
