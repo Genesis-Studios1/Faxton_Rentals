@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit-and-test:
@@ -16,15 +16,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - name: Resolve and install dependencies
+          node-version: 24.21.0
+      - name: Generate and patch the browser-test dependency lockfile
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit
-          npm ci --ignore-scripts --no-audit
+          npm audit fix --package-lock-only --ignore-scripts
+      - name: Commit the reproducible dependency lockfile
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Dependency lockfile is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore(deps): lock and patch website test dependencies"
+          git push origin security/audit-hardening
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
       - name: Check dependency advisories
         run: npm audit --audit-level=high
       - name: Install Chromium for browser regression tests
@@ -33,5 +45,5 @@ jobs:
         run: npm test
       - name: Run browser regression tests
         run: npm run test:browser
-      - name: Parse JavaScript sources
+      - name: Parse JavaScript source files
         run: find assets/js admin/waitlist functions tests tools -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check
