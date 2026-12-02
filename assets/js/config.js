@@ -20,17 +20,18 @@ const httpsUrl = (value, fallback = "") => {
   if (!candidate) return fallback;
   try {
     const url = new URL(candidate);
-    return url.protocol === "https:" && !url.username && !url.password
-      ? candidate.replace(/\\/+$/, "")
-      : fallback;
+    if (url.protocol !== "https:" || url.username || url.password) return fallback;
+    let normalized = candidate;
+    while (normalized.endsWith("/")) normalized = normalized.slice(0, -1);
+    return normalized;
   } catch {
     return fallback;
   }
 };
 
 export const CONFIG = Object.freeze({
-  SITE_URL: str(raw.SITE_URL, DEFAULTS.SITE_URL).replace(/\/+$/, ""),
-  APP_URL: str(raw.APP_URL, DEFAULTS.APP_URL).replace(/\/+$/, "") || DEFAULTS.APP_URL,
+  SITE_URL: httpsUrl(raw.SITE_URL, DEFAULTS.SITE_URL),
+  APP_URL: httpsUrl(raw.APP_URL, DEFAULTS.APP_URL) || DEFAULTS.APP_URL,
   SUPPORT_EMAIL: str(raw.SUPPORT_EMAIL),
   PHONE: str(raw.PHONE),
   WHATSAPP: str(raw.WHATSAPP).replace(/\D/g, ""),
