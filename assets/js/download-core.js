@@ -20,19 +20,80 @@ export const PACKAGES = [
 
 // The five cards. opts: [package key (or "#safari"), tag, title, one line]
 export const GROUPS = [
-  { id: "android", name: "Android", sub: "Get the app", img: "os-android.webp", title: "Choose Android package", opts: [["android", "APK", "Download .APK", "For direct installation"], ["android_x64", "APK", "Download .APK · x64", "For Intel/x86 devices and emulators"], ["android_aab", "AAB", "Download .AAB", "For developers (Play Store)"]] },
-  { id: "ios", name: "iOS", sub: "Get the app", img: "os-apple.webp", title: "Install on iPhone", opts: [["#safari", "WEB", "Add to Home Screen", "Easiest: open the web app in Safari"], ["iphone", "IPA", "Download .IPA", "Sideload with AltStore or Sideloadly"]] },
-  { id: "windows", name: "Windows", sub: "Use on desktop", img: "os-windows.webp", title: "Choose Windows package", opts: [["windows_x64", "EXE", "Windows x64", "Intel and AMD PCs (most computers)"], ["windows_arm64", "EXE", "Windows ARM64", "Snapdragon and other ARM PCs"]] },
-  { id: "mac", name: "macOS", sub: "Use on MacBook", title: "Choose Mac package", opts: [["mac_arm64", "DMG", "Apple Silicon (arm64)", "M1, M2, M3 and M4 MacBooks"], ["mac_x64", "DMG", "Intel (x64)", "Older Intel MacBooks"]] },
-  { id: "linux", name: "Linux", sub: "Use on desktop", title: "Choose Linux package", opts: [["linux_x64", "APPIMG", "AppImage · x64", "Runs on most distributions"], ["linux_arm64", "APPIMG", "AppImage · ARM64", "Raspberry Pi and other ARM64"], ["linux_x64_deb", "DEB", "Debian/Ubuntu · x64", "Install with apt"], ["linux_arm64_deb", "DEB", "Debian/Ubuntu · ARM64", "Install with apt"]] },
+  {
+    id: "android",
+    name: "Android",
+    sub: "Get the app",
+    img: "os-android.webp",
+    title: "Choose Android package",
+    opts: [
+      ["android", "APK", "Download .APK", "For direct installation"],
+      ["android_x64", "APK", "Download .APK · x64", "For Intel/x86 devices and emulators"],
+      ["android_aab", "AAB", "Download .AAB", "For developers (Play Store)"],
+    ],
+  },
+  {
+    id: "ios",
+    name: "iOS",
+    sub: "Get the app",
+    img: "os-apple.webp",
+    title: "Install on iPhone",
+    opts: [
+      ["#safari", "WEB", "Add to Home Screen", "Easiest: open the web app in Safari"],
+      ["iphone", "IPA", "Download .IPA", "Sideload with AltStore or Sideloadly"],
+    ],
+  },
+  {
+    id: "windows",
+    name: "Windows",
+    sub: "Use on desktop",
+    img: "os-windows.webp",
+    title: "Choose Windows package",
+    opts: [
+      ["windows_x64", "EXE", "Windows x64", "Intel and AMD PCs (most computers)"],
+      ["windows_arm64", "EXE", "Windows ARM64", "Snapdragon and other ARM PCs"],
+    ],
+  },
+  {
+    id: "mac",
+    name: "macOS",
+    sub: "Use on MacBook",
+    title: "Choose Mac package",
+    opts: [
+      ["mac_arm64", "DMG", "Apple Silicon (arm64)", "M1, M2, M3 and M4 MacBooks"],
+      ["mac_x64", "DMG", "Intel (x64)", "Older Intel MacBooks"],
+    ],
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    sub: "Use on desktop",
+    title: "Choose Linux package",
+    opts: [
+      ["linux_x64", "APPIMG", "AppImage · x64", "Runs on most distributions"],
+      ["linux_arm64", "APPIMG", "AppImage · ARM64", "Raspberry Pi and other ARM64"],
+      ["linux_x64_deb", "DEB", "Debian/Ubuntu · x64", "Install with apt"],
+      ["linux_arm64_deb", "DEB", "Debian/Ubuntu · ARM64", "Install with apt"],
+    ],
+  },
 ];
 
 export const releaseUrl = (repo) => `https://api.github.com/repos/${repo}/releases/latest`;
 export const downloadPrefix = (repo) => `https://github.com/${repo}/releases/download/`;
 
 export const fmtSize = (n) => (n > 0 ? (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB" : "");
-const vparts = (v) => String(v || "0").split(".").map((x) => parseInt(x, 10) || 0);
-export const isNewer = (a, b) => { const x = vparts(a), y = vparts(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+const vparts = (v) =>
+  String(v || "0")
+    .split(".")
+    .map((x) => parseInt(x, 10) || 0);
+export const isNewer = (a, b) => {
+  const x = vparts(a),
+    y = vparts(b);
+  for (let i = 0; i < 3; i++) {
+    if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  }
+  return false;
+};
 
 // Turn the GitHub API answer into { version, notes, page, files: { key: { url, name, size } } }.
 // Only links that really point into this repository's release downloads are kept.
@@ -40,24 +101,37 @@ export function parseRelease(json, repo) {
   if (!json || typeof json !== "object" || json.draft) return null;
   const assets = Array.isArray(json.assets) ? json.assets : [];
   const prefix = downloadPrefix(repo).toLowerCase();
-  const ok = (a) => a && typeof a.name === "string" && typeof a.browser_download_url === "string" && a.browser_download_url.toLowerCase().startsWith(prefix);
+  const ok = (a) =>
+    a &&
+    typeof a.name === "string" &&
+    typeof a.browser_download_url === "string" &&
+    a.browser_download_url.toLowerCase().startsWith(prefix);
   const usable = assets.filter(ok);
   const used = new Set();
   const files = {};
   // exact names first, so a loose pattern can never steal another package's file
   for (const [key, exact] of PACKAGES) {
     const a = usable.find((x) => x.name === exact);
-    if (a) { files[key] = { url: a.browser_download_url, name: a.name, size: +a.size || 0 }; used.add(a); }
+    if (a) {
+      files[key] = { url: a.browser_download_url, name: a.name, size: +a.size || 0 };
+      used.add(a);
+    }
   }
   for (const [key, , re] of PACKAGES) {
     if (files[key]) continue;
     const a = usable.find((x) => !used.has(x) && re.test(x.name));
-    if (a) { files[key] = { url: a.browser_download_url, name: a.name, size: +a.size || 0 }; used.add(a); }
+    if (a) {
+      files[key] = { url: a.browser_download_url, name: a.name, size: +a.size || 0 };
+      used.add(a);
+    }
   }
   return {
     version: String(json.tag_name || json.name || "").replace(/^v/i, ""),
     notes: typeof json.body === "string" ? json.body.slice(0, 600) : "",
-    page: typeof json.html_url === "string" && json.html_url.startsWith("https://github.com/") ? json.html_url : "",
+    page:
+      typeof json.html_url === "string" && json.html_url.startsWith("https://github.com/")
+        ? json.html_url
+        : "",
     files,
   };
 }
@@ -77,19 +151,43 @@ export const CACHE_MS = 15 * 60 * 1000;
 //  ok      release found (fresh from GitHub, or the last one we saw if GitHub is unreachable: stale = true)
 //  none    GitHub answered 404: no release has been published yet
 //  offline could not reach GitHub and there is nothing saved
-export async function loadLatest({ repo, fetchImpl = globalThis.fetch, storage = null, now = Date.now(), force = false, timeoutMs = 8000 }) {
-  const read = () => { try { const c = JSON.parse(storage?.get("fxr.release") || "null"); return c && c.repo === repo && c.data ? c : null; } catch { return null; } };
+export async function loadLatest({
+  repo,
+  fetchImpl = globalThis.fetch,
+  storage = null,
+  now = Date.now(),
+  force = false,
+  timeoutMs = 8000,
+}) {
+  const read = () => {
+    try {
+      const c = JSON.parse(storage?.get("fxr.release") || "null");
+      return c && c.repo === repo && c.data ? c : null;
+    } catch {
+      return null;
+    }
+  };
   const cached = read();
-  if (cached && !force && now - cached.t < CACHE_MS) return { state: "ok", release: cached.data, stale: false };
+  if (cached && !force && now - cached.t < CACHE_MS)
+    return { state: "ok", release: cached.data, stale: false };
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
   try {
-    const res = await fetchImpl(releaseUrl(repo), { headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer", ...(ctl ? { signal: ctl.signal } : {}) });
+    const res = await fetchImpl(releaseUrl(repo), {
+      headers: { Accept: "application/vnd.github+json" },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      ...(ctl ? { signal: ctl.signal } : {}),
+    });
     if (res.status === 404) return { state: "none", release: null, stale: false };
     if (!res.ok) throw new Error("GitHub " + res.status);
     const release = parseRelease(await res.json(), repo);
     if (!release) return { state: "none", release: null, stale: false };
-    try { storage?.set("fxr.release", JSON.stringify({ t: now, repo, data: release })); } catch { /* storage is optional */ }
+    try {
+      storage?.set("fxr.release", JSON.stringify({ t: now, repo, data: release }));
+    } catch {
+      /* storage is optional */
+    }
     return { state: "ok", release, stale: false };
   } catch {
     // Use the current release manifest served from this site if GitHub rate-limits the browser.
@@ -99,16 +197,22 @@ export async function loadLatest({ repo, fetchImpl = globalThis.fetch, storage =
         method: "GET",
         cache: "no-cache",
         credentials: "same-origin",
-        headers: { Accept: "application/json" }
+        headers: { Accept: "application/json" },
       });
       if (fallback.ok) {
         const release = parseRelease(await fallback.json(), repo);
         if (release) {
-          try { storage?.set("fxr.release", JSON.stringify({ t: now, repo, data: release })); } catch { /* storage is optional */ }
+          try {
+            storage?.set("fxr.release", JSON.stringify({ t: now, repo, data: release }));
+          } catch {
+            /* storage is optional */
+          }
           return { state: "ok", release, stale: true };
         }
       }
-    } catch { /* fall back to the last cached release below */ }
+    } catch {
+      /* fall back to the last cached release below */
+    }
     if (cached) return { state: "ok", release: cached.data, stale: true };
     return { state: "offline", release: null, stale: false };
   } finally {

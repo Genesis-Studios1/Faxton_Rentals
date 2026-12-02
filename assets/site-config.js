@@ -18,7 +18,7 @@ window.FAXTON_SITE = Object.freeze({
   SUPPORT_EMAIL: "faxtonhomes.support@gmail.com",
   PHONE: "07034567861",
   WHATSAPP: "2347034567861",
-  ADDRESS: "",           // e.g. "12 Example Street, Lekki, Lagos"
+  ADDRESS: "", // e.g. "12 Example Street, Lekki, Lagos"
 
   // Social pages: paste the full address of each page. Empty = the icon says "coming soon".
   SOCIALS: Object.freeze({

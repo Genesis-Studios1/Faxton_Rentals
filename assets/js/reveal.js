@@ -30,17 +30,22 @@ export function initReveal() {
   if (!below.length) return;
 
   document.documentElement.classList.add("rv-on");
-  activeObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        activeObserver?.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  activeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          activeObserver?.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  );
   below.forEach((item) => activeObserver.observe(item));
 
   safetyTimer = window.setTimeout(() => {
-    items.forEach((item) => { if (item.getBoundingClientRect().top < vh * 2) item.classList.add("in"); });
+    items.forEach((item) => {
+      if (item.getBoundingClientRect().top < vh * 2) item.classList.add("in");
+    });
   }, 4000);
 }

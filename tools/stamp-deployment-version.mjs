@@ -9,10 +9,11 @@ if (!version || !/^[a-f0-9]{7,40}$/i.test(version)) {
   process.exit(1);
 }
 
-const walk = (dir) => readdirSync(dir).flatMap((name) => {
-  const path = join(dir, name);
-  return statSync(path).isDirectory() ? walk(path) : [path];
-});
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
 
 let stamped = 0;
 for (const file of walk(root).filter((path) => path.endsWith(".html"))) {
