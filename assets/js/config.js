@@ -15,6 +15,18 @@ const DEFAULTS = {
 
 const raw = (typeof window !== "undefined" && window.FAXTON_SITE) || {};
 const str = (v, d = "") => (typeof v === "string" ? v.trim() : d);
+const httpsUrl = (value, fallback = "") => {
+  const candidate = str(value);
+  if (!candidate) return fallback;
+  try {
+    const url = new URL(candidate);
+    return url.protocol === "https:" && !url.username && !url.password
+      ? candidate.replace(/\\/+$/, "")
+      : fallback;
+  } catch {
+    return fallback;
+  }
+};
 
 export const CONFIG = Object.freeze({
   SITE_URL: str(raw.SITE_URL, DEFAULTS.SITE_URL).replace(/\/+$/, ""),
