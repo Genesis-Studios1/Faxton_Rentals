@@ -46,6 +46,7 @@ jobs:
         run: |
           node tests/waitlist.test.mjs
           node tests/download.test.mjs
+          node tests/site-url.test.mjs
           npm run test:browser
           node tools/check-links.mjs
 
