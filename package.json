@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node tests/waitlist.test.mjs && node tests/download.test.mjs && node tools/check-links.mjs",
+    "test": "node tests/waitlist.test.mjs && node tests/download.test.mjs && node tests/site-url.test.mjs && node tools/check-links.mjs",
     "test:browser": "node tests/core-browser.mjs"
   },
   "devDependencies": {
