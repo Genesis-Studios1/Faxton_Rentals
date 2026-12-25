@@ -71,12 +71,25 @@ for (const file of walk(root).filter((f) => f.endsWith(".html"))) {
 
 const sm = join(root, "sitemap.xml");
 if (existsSync(sm)) {
-  // each <loc> becomes <your address> + the page it stands for (works again after a previous run)
+  // Preserve each sitemap route while replacing its origin. Do not map unknown routes to "/":
+  // doing so silently turned /privacy/ into a duplicate homepage URL.
   const x = readFileSync(sm, "utf8").replace(/<loc>([^<]*)<\/loc>/g, (_, oldUrl) => {
     let pathname = "/";
-    try { pathname = new URL(oldUrl, `${base}/`).pathname; } catch {}
-    const page = pathname.match(/\/(features|contact|about|billing)\/?$/)?.[1];
-    return `<loc>${base}/${page ? page + "/" : ""}</loc>`;
+    try {
+      pathname = new URL(oldUrl, `${base}/`).pathname;
+    } catch {}
+
+    // A previous run may already have added this deployment's base path.
+    if (basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))) {
+      pathname = pathname.slice(basePath.length) || "/";
+    }
+
+    const hadTrailingSlash = pathname.endsWith("/") || !/\.[a-z0-9]+$/i.test(pathname);
+    const segments = pathname.split("/").filter(Boolean);
+    const route = segments.length
+      ? `/${segments.join("/")}${hadTrailingSlash ? "/" : ""}`
+      : "/";
+    return `<loc>${base}${route}</loc>`;
   });
   writeFileSync(sm, x); console.log("updated sitemap.xml");
 }
@@ -84,6 +97,7 @@ const rb = join(root, "robots.txt");
 if (existsSync(rb)) {
   let t = readFileSync(rb, "utf8").replace(/^#? ?Sitemap:.*\n?/gm, "").replace(/\s*$/, "\n");
   t += `Sitemap: ${base}/sitemap.xml\n`;
-  writeFileSync(rb, t); console.log("updated robots.txt");
+  writeFileSync(rb, t);
+  console.log("updated robots.txt");
 }
 console.log(`Done. Site address: ${base}/  (${changed} page(s) changed)`);
